@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+title: Canada Short-Term Credit & Cash Advance Products (2026)
+message: If you use this dataset, please cite it using the metadata from this file.
+type: dataset
+authors:
+  - family-names: Harad
+    given-names: Mitchel
+repository-code: https://github.com/pockbox/canada-short-term-credit
+url: https://pockbox.com/data/canada-short-term-credit.json
+license: CC-BY-4.0
+version: 2026.12.11
+date-released: 2026-12-11
+keywords:
+  - Canada
+  - cash advance
+  - earned wage access
+  - personal finance

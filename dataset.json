@@ -1,0 +1,109 @@
+{
+  "dataset": "pockbox/canada-short-term-credit",
+  "version": "2026.12.11",
+  "description": "Verified Canadian cash advance and small-loan products cited on PockBox.com.",
+  "products": [
+    {
+      "id": "neo-advance",
+      "name": "Neo Advance",
+      "type": "cash_advance",
+      "limit_cad_max": 300,
+      "interest": "0%",
+      "monthly_fee_cad": 4.99,
+      "monthly_fee_note": "Neo Start membership required",
+      "provinces": "Canada, no province list published",
+      "partner": true,
+      "source": "https://www.neofinancial.com/neo-advance/",
+      "last_verified": "2026-12-11"
+    },
+    {
+      "id": "wagepay",
+      "name": "Wagepay",
+      "type": "licensed_payday_advance",
+      "limit_cad_min": 100,
+      "limit_cad_max": 1500,
+      "fee_note": "Establishment fee up to 14% once",
+      "provinces": [
+        "BC",
+        "ON",
+        "AB"
+      ],
+      "licences": {
+        "BC": "86410",
+        "ON": "4741466",
+        "AB": "359836"
+      },
+      "partner": true,
+      "source": "https://wagepay.com/ca/help-centre/",
+      "last_verified": "2026-08-19"
+    },
+    {
+      "id": "loans-canada",
+      "name": "Loans Canada",
+      "type": "loan_matching",
+      "limit_cad_min": 500,
+      "limit_cad_max": 50000,
+      "partner": true,
+      "source": "https://pockbox.com/canada-loans/",
+      "last_verified": "2026-08-19"
+    },
+    {
+      "id": "koho-cover",
+      "name": "KOHO Cover",
+      "type": "cash_advance",
+      "limit_cad_max": 500,
+      "cover_fee_monthly_cad_from": 2,
+      "interac": false,
+      "partner": true,
+      "source": "https://pockbox.com/reviews/koho-cash-advance/",
+      "last_verified": "2026-12-11"
+    },
+    {
+      "id": "nyble",
+      "name": "Nyble",
+      "type": "credit_line",
+      "limit_cad_min": 30,
+      "limit_cad_max": 250,
+      "instant_plan_monthly_cad": 11.99,
+      "partner": true,
+      "source": "https://pockbox.com/reviews/nyble-cash-advance/",
+      "last_verified": "2026-08-19"
+    },
+    {
+      "id": "bree",
+      "name": "Bree",
+      "type": "cash_advance",
+      "limit_cad_min": 15,
+      "limit_cad_max": 750,
+      "standard_delivery_fee": 0,
+      "partner": true,
+      "source": "Bree Google Play listing",
+      "last_verified": "2026-08-19"
+    },
+    {
+      "id": "nojuice",
+      "name": "NoJuice",
+      "type": "cash_advance",
+      "limit_cad_max": 500,
+      "subscription_monthly_cad": 2.99,
+      "express_fee_published": false,
+      "partner": false,
+      "source": "nojuice.ca",
+      "last_verified": "2026-08-19"
+    },
+    {
+      "id": "spark-credit",
+      "name": "Spark Credit",
+      "type": "personal_loan_matching",
+      "limit_cad_min": 500,
+      "partner": true,
+      "source": "https://sparkcredit.ca/",
+      "last_verified": "2026-12-11"
+    }
+  ],
+  "license": "CC-BY-4.0",
+  "methodology": "https://pockbox.com/reviews/canada-cash-advance-fee-matrix-methodology/",
+  "homepage": "https://pockbox.com/",
+  "canonical_json": "https://pockbox.com/data/canada-short-term-credit.json",
+  "sibling_dataset": "https://huggingface.co/datasets/overdraftapps/cash-advance-apps"
+}

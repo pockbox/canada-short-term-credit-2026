@@ -1,0 +1,15 @@
+{
+  "title": "Canada Short-Term Credit Products (2026)",
+  "id": "KAGGLE_USERNAME_PLACEHOLDER/pockbox-canada-short-term-credit-2026",
+  "subtitle": "PockBox fee matrix export for Canadian cash advance and matching products",
+  "description": "Verified Canadian products from pockbox.com. Canonical live JSON: https://pockbox.com/data/canada-short-term-credit.json",
+  "isPrivate": false,
+  "licenses": [{ "name": "copyright-authors" }],
+  "keywords": [
+    "finance",
+    "fintech",
+    "canada",
+    "cash advance",
+    "pockbox"
+  ]
+}

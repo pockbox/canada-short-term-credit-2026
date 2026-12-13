@@ -1,0 +1,9 @@
+id,name,type,limit_cad_min,limit_cad_max,interest,monthly_fee_cad,monthly_fee_note,fee_note,cover_fee_monthly_cad_from,interac,standard_delivery_fee,express_fee_published,provinces,partner,source,last_verified,licences
+neo-advance,Neo Advance,cash_advance,,300,0%,4.99,Neo Start membership required,,,,,,"Canada, no province list published",True,https://www.neofinancial.com/neo-advance/,2026-12-11,
+wagepay,Wagepay,licensed_payday_advance,100,1500,,,,Establishment fee up to 14% once,,,,,BC;ON;AB,True,https://wagepay.com/ca/help-centre/,2026-08-19,"{""BC"": ""86410"", ""ON"": ""4741466"", ""AB"": ""359836""}"
+loans-canada,Loans Canada,loan_matching,500,50000,,,,,,,,,,True,https://pockbox.com/canada-loans/,2026-08-19,
+koho-cover,KOHO Cover,cash_advance,,500,,,,,2,False,,,,True,https://pockbox.com/reviews/koho-cash-advance/,2026-12-11,
+nyble,Nyble,credit_line,30,250,,11.99,,,,,,,,True,https://pockbox.com/reviews/nyble-cash-advance/,2026-08-19,
+bree,Bree,cash_advance,15,750,,,,,,,0,,,True,Bree Google Play listing,2026-08-19,
+nojuice,NoJuice,cash_advance,,500,,2.99,,,,,,False,,False,nojuice.ca,2026-08-19,
+spark-credit,Spark Credit,personal_loan_matching,500,,,,,,,,,,,True,https://sparkcredit.ca/,2026-12-11,

@@ -1,0 +1,31 @@
+{
+  "name": "pockbox-canada-short-term-credit-2026",
+  "title": "Canada Short-Term Credit Products (2026)",
+  "description": "Verified Canadian cash advance and small-loan products cited on PockBox.com.",
+  "homepage": "https://pockbox.com/data/canada-short-term-credit.json",
+  "version": "2026.12.11",
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "path": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ],
+  "resources": [
+    {
+      "name": "dataset",
+      "path": "dataset.csv",
+      "format": "csv"
+    },
+    {
+      "name": "dataset-json",
+      "path": "dataset.json",
+      "format": "json"
+    }
+  ],
+  "sources": [
+    {
+      "name": "PockBox live export",
+      "path": "https://pockbox.com/data/canada-short-term-credit.json"
+    }
+  ]
+}
