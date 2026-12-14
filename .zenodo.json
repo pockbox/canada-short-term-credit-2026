@@ -1,0 +1,31 @@
+{
+  "title": "Canada Short-Term Credit Products (2026)",
+  "description": "Directory of short-term credit products available in Canada, including cash advances, payday loans, and related financial services. Data and analysis available at https://pockbox.com",
+  "creators": [
+    {
+      "name": "Harad, Mitchel",
+      "affiliation": "PockBox"
+    }
+  ],
+  "keywords": [
+    "cash advance",
+    "fintech",
+    "canada",
+    "short-term credit"
+  ],
+  "license": "cc-zero",
+  "related_identifiers": [
+    {
+      "identifier": "https://pockbox.com",
+      "relation": "isDocumentedBy",
+      "resource_type": "text"
+    },
+    {
+      "identifier": "https://github.com/pockbox/canada-short-term-credit-2026",
+      "relation": "isVersionOf",
+      "resource_type": "software"
+    }
+  ],
+  "upload_type": "dataset",
+  "publication_date": "2026-12-13"
+}
