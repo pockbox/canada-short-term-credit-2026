@@ -61,7 +61,16 @@ Verified Canadian cash advance, cover, payday, and matching products cited in Po
 
 ## Sister dataset (United States)
 
-US app fee directory: [overdraftapps/cash-advance-apps](https://huggingface.co/datasets/overdraftapps/cash-advance-apps)
+US app fee directory: [overdraftapps/us-cash-advance-fees-2026](https://huggingface.co/datasets/overdraftapps/us-cash-advance-fees-2026), GitHub [overdraftapps/us-cash-advance-fees-2026](https://github.com/overdraftapps/us-cash-advance-fees-2026), and https://overdraftapps.com/data/cash-advance-apps.json
+
+## Other public copies
+
+- GitHub: https://github.com/pockbox/canada-short-term-credit-2026
+- Hugging Face: https://huggingface.co/datasets/pockbox/canada-short-term-credit-2026
+- Kaggle: https://www.kaggle.com/datasets/mitchelharad/pockbox-canada-short-term-credit-2026
+- Zenodo DOI: https://doi.org/10.5281/zenodo.25173722
+- SaaSHub: https://www.saashub.com/pockbox
+- Canada hub: https://pockbox.com/best-canadian-cash-advance-apps/
 
 ## Citation
 
