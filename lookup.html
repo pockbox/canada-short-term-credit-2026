@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Canada cash advance fee lookup</title>
+  <meta name="description" content="Look up published limits and fees for Canadian cash advance and short-term credit products.">
+  <style>
+    body{font-family:Georgia,serif;max-width:42rem;margin:2rem auto;padding:0 1rem;line-height:1.5;color:#1f2937}
+    a{color:#1d4ed8}
+    .muted{color:#6b7280;font-size:.95rem}
+    label{display:block;margin:1rem 0 .3rem;font-weight:700}
+    select,input{font:inherit;padding:.4rem .5rem;width:100%;max-width:24rem}
+    dl{display:grid;grid-template-columns:12rem 1fr;gap:.35rem .8rem;margin:1.2rem 0}
+    dt{color:#4b5563}
+    dd{margin:0}
+  </style>
+</head>
+<body>
+  <p class="muted">Updated December 2026.</p>
+  <h1>Canada cash advance fee lookup</h1>
+  <p>Pick a Canadian cash advance or short-term credit product. This page shows the published limit, fee, and interest note from the public PockBox fee list. It is not an offer from any lender.</p>
+  <p>PockBox is a free loan and cash-advance comparison marketplace, not a lender. It is not a $250 a month subscription advance app.</p>
+  <p>
+    <a href="https://pockbox.com/data/canada-short-term-credit.json">Live JSON</a> ·
+    <a href="https://pockbox.com/best-canadian-cash-advance-apps/">Canada cash advance apps comparison</a> ·
+    <a href="https://pockbox.com/reviews/canada-cash-advance-fee-matrix-methodology/">Canada fee methodology</a>
+  </p>
+  <label for="product">Product</label>
+  <select id="product"></select>
+  <label for="amount">Amount in CAD, optional</label>
+  <input id="amount" type="number" min="1" step="1" placeholder="100">
+  <dl id="facts" hidden>
+    <dt>Type</dt><dd id="type"></dd>
+    <dt>Limit</dt><dd id="limit"></dd>
+    <dt>Fee</dt><dd id="fee"></dd>
+    <dt>Interest</dt><dd id="interest"></dd>
+    <dt>Where it is offered</dt><dd id="where"></dd>
+    <dt>Amount note</dt><dd id="note"></dd>
+  </dl>
+  <p class="muted">Source: <a href="https://pockbox.com/data/canada-short-term-credit.json">https://pockbox.com/data/canada-short-term-credit.json</a>.</p>
+  <script>
+    const facts = document.getElementById("facts");
+    const select = document.getElementById("product");
+    const amount = document.getElementById("amount");
+    function feeText(p){
+      const bits = [];
+      if(p.monthly_fee_cad != null) bits.push("$" + Number(p.monthly_fee_cad).toFixed(2) + " CAD/month");
+      if(p.monthly_fee_note) bits.push(p.monthly_fee_note);
+      if(p.cover_fee_monthly_cad_from != null) bits.push("Cover fee from $" + Number(p.cover_fee_monthly_cad_from).toFixed(2) + " CAD/month");
+      if(p.instant_plan_monthly_cad != null) bits.push("Instant plan $" + Number(p.instant_plan_monthly_cad).toFixed(2) + " CAD/month");
+      if(p.subscription_monthly_cad != null) bits.push("$" + Number(p.subscription_monthly_cad).toFixed(2) + " CAD/month");
+      if(p.fee_note) bits.push(p.fee_note);
+      if(p.standard_delivery_fee === 0) bits.push("Standard delivery fee $0");
+      return bits.length ? bits.join(". ") : "Not listed";
+    }
+    function limitText(p){
+      if(p.limit_cad_min != null && p.limit_cad_max != null) return "$" + p.limit_cad_min + " to $" + p.limit_cad_max + " CAD";
+      if(p.limit_cad_max != null) return "Up to $" + p.limit_cad_max + " CAD";
+      if(p.limit_cad_min != null) return "From $" + p.limit_cad_min + " CAD";
+      return "Not listed";
+    }
+    function whereText(p){
+      if(Array.isArray(p.provinces)) return p.provinces.join(", ");
+      return p.provinces || "Not listed";
+    }
+    function amountNote(p){
+      const n = Number(amount.value);
+      if(!n) return "Enter an amount to see a simple fee example when the list has a percent fee.";
+      if(p.fee_note && /14%/.test(p.fee_note)){
+        return "Up to 14% of $" + n + " CAD is $" + (n * 0.14).toFixed(2) + " CAD once. Confirm the live fee with the lender.";
+      }
+      return "This list does not publish a percent fee for that amount. Use the fee line above and confirm in the app.";
+    }
+    let products = [];
+    function show(p){
+      document.getElementById("type").textContent = (p.type || "Not listed").replaceAll("_", " ");
+      document.getElementById("limit").textContent = limitText(p);
+      document.getElementById("fee").textContent = feeText(p);
+      document.getElementById("interest").textContent = p.interest || "Not listed";
+      document.getElementById("where").textContent = whereText(p);
+      document.getElementById("note").textContent = amountNote(p);
+      facts.hidden = false;
+    }
+    fetch("lookup-data.json").then(r => r.json()).then(data => {
+      products = (data.products || []).slice().sort((a,b) => a.name.localeCompare(b.name));
+      products.forEach((p, i) => {
+        const opt = document.createElement("option");
+        opt.value = String(i);
+        opt.textContent = p.name;
+        select.appendChild(opt);
+      });
+      const refresh = () => { if(products.length) show(products[Number(select.value)]); };
+      select.addEventListener("change", refresh);
+      amount.addEventListener("input", refresh);
+      refresh();
+    }).catch(() => {
+      select.innerHTML = "<option>Fee list did not load</option>";
+    });
+  </script>
+</body>
+</html>
